@@ -8,6 +8,8 @@ import type { Product, Category } from '@/lib/types';
 import { defaultCategories } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Input } from '@/components/ui/input';
+import { Search } from 'lucide-react';
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -66,15 +68,39 @@ export default function HomePage() {
   }, [products, searchTerm, selectedCategory]);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <CustomerHeader searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="flex flex-col min-h-screen bg-background">
+      <CustomerHeader />
+      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="text-left my-8 md:my-12">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+                Fresh Grocery,
+                <br/>
+                <span className="text-primary">Delivered to You</span>
+            </h1>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
+                Experience the freshest produce and daily essentials delivered right to your doorstep. Quality guaranteed.
+            </p>
+        </section>
+
+        <div className="my-8">
+          <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search vegetables, fruits, dairy..."
+                className="w-full pl-12 pr-4 py-6 rounded-full bg-card border-border"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+        </div>
+        
         <div className="mb-8">
-          <h2 className="text-2xl font-bold font-headline mb-4">Categories</h2>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             <Button
               variant={selectedCategory === 'All' ? 'default' : 'outline'}
               onClick={() => setSelectedCategory('All')}
+              className="rounded-full px-6 py-2 text-base"
             >
               All
             </Button>
@@ -83,6 +109,7 @@ export default function HomePage() {
                 key={category}
                 variant={selectedCategory === category ? 'default' : 'outline'}
                 onClick={() => setSelectedCategory(category)}
+                className="rounded-full px-6 py-2 text-base"
               >
                 {category}
               </Button>
@@ -91,23 +118,20 @@ export default function HomePage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold font-headline mb-4">
-            {selectedCategory === 'All' ? 'All Products' : selectedCategory}
-          </h2>
           {isLoading ? (
-             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                 {Array.from({ length: 8 }).map((_, i) => (
                     <div key={i} className="flex flex-col space-y-3">
                         <Skeleton className="h-[200px] w-full rounded-xl" />
                         <div className="space-y-2">
-                            <Skeleton className="h-4 w-[200px]" />
                             <Skeleton className="h-4 w-[150px]" />
+                            <Skeleton className="h-4 w-[100px]" />
                         </div>
                     </div>
                 ))}
             </div>
           ) : filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {filteredProducts.map(product => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -119,7 +143,7 @@ export default function HomePage() {
           )}
         </div>
       </main>
-      <footer className="bg-card-foreground text-primary-foreground py-4 mt-auto">
+      <footer className="bg-card text-card-foreground py-6 mt-12">
         <div className="container mx-auto text-center text-sm">
           &copy; {new Date().getFullYear()} ZYPSO SmartMart. All rights reserved.
         </div>
