@@ -15,6 +15,7 @@ import { DEFAULT_CONFIG } from '@/lib/config';
 const settingsSchema = z.object({
   deliveryCharge: z.coerce.number().min(0, 'Delivery charge must be a positive number.'),
   adminPhoneNumber: z.string().regex(/^\d{10}$/, 'Must be a valid 10-digit mobile number'),
+  adminSecretCode: z.string().min(6, 'Password must be at least 6 characters long.'),
 });
 
 export default function SettingsTab() {
@@ -27,9 +28,13 @@ export default function SettingsTab() {
     try {
       const storedConfig = localStorage.getItem('zypsomart-config');
       if (storedConfig) {
-        setConfig(JSON.parse(storedConfig));
+        const parsedConfig = JSON.parse(storedConfig);
+        setConfig(parsedConfig);
+        form.reset(parsedConfig);
       } else {
         localStorage.setItem('zypsomart-config', JSON.stringify(DEFAULT_CONFIG));
+        setConfig(DEFAULT_CONFIG);
+        form.reset(DEFAULT_CONFIG);
       }
     } catch (error) {
       console.error("Failed to load config from localStorage", error);
@@ -41,6 +46,7 @@ export default function SettingsTab() {
     values: {
         deliveryCharge: config.deliveryCharge,
         adminPhoneNumber: config.adminPhoneNumber,
+        adminSecretCode: config.adminSecretCode,
     }
   });
 
@@ -99,6 +105,19 @@ export default function SettingsTab() {
                   <FormLabel>Admin Phone Number</FormLabel>
                   <FormControl>
                     <Input type="tel" placeholder="e.g., 9876543210" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="adminSecretCode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Admin Login Password</FormLabel>
+                  <FormControl>
+                    <Input type="password" placeholder="Enter new password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

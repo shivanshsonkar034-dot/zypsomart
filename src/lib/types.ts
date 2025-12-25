@@ -40,6 +40,7 @@ export type Order = {
 export type AppConfig = {
     deliveryCharge: number;
     adminPhoneNumber: string;
+    adminSecretCode: string;
 }
 
 export type CustomerProfile = {

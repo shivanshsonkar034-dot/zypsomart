@@ -1,9 +1,10 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { ADMIN_SECRET_CODE } from '@/lib/config';
+import { DEFAULT_CONFIG } from '@/lib/config';
 import { useToast } from '@/hooks/use-toast';
+import { AppConfig } from '@/lib/types';
 
 interface AdminAuthContextType {
   isAuthenticated: boolean;
@@ -25,8 +26,23 @@ export function useAdminAuth() {
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
   const router = useRouter();
   const { toast } = useToast();
+  
+  const loadConfig = useCallback(() => {
+    try {
+      const storedConfig = localStorage.getItem('zypsomart-config');
+      if (storedConfig) {
+        setConfig(JSON.parse(storedConfig));
+      } else {
+        setConfig(DEFAULT_CONFIG);
+      }
+    } catch(e) {
+      console.error("Failed to load config", e);
+      setConfig(DEFAULT_CONFIG);
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -39,10 +55,13 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+    loadConfig();
+    window.addEventListener('storage', loadConfig);
+    return () => window.removeEventListener('storage', loadConfig);
+  }, [loadConfig]);
 
   const login = (code: string) => {
-    if (code === ADMIN_SECRET_CODE) {
+    if (code === config.adminSecretCode) {
       setIsAuthenticated(true);
       try {
         sessionStorage.setItem('zypsomart-admin-auth', 'true');
