@@ -5,12 +5,13 @@ import { ProductCard } from '@/components/ProductCard';
 import { CustomerHeader } from '@/components/CustomerHeader';
 import { getInitialProducts } from '@/lib/data';
 import type { Product, Category } from '@/lib/types';
-import { categories } from '@/lib/types';
+import { defaultCategories } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>(defaultCategories);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<Category | 'All'>('All');
@@ -24,18 +25,28 @@ export default function HomePage() {
         localStorage.setItem('zypsomart-products', storedProducts);
       }
       setProducts(JSON.parse(storedProducts));
+
+      const storedCategories = localStorage.getItem('zypsomart-categories');
+      if (storedCategories) {
+        setCategories(JSON.parse(storedCategories));
+      } else {
+        localStorage.setItem('zypsomart-categories', JSON.stringify(defaultCategories));
+      }
+
     } catch (error) {
-      console.error("Failed to load/set products in localStorage", error);
-      // Fallback to initial products if localStorage fails
+      console.error("Failed to load/set data in localStorage", error);
       setProducts(getInitialProducts());
+      setCategories(defaultCategories);
     } finally {
       setIsLoading(false);
     }
     
-    const handleStorageChange = () => {
-        const updatedProducts = localStorage.getItem('zypsomart-products');
-        if (updatedProducts) {
-            setProducts(JSON.parse(updatedProducts));
+    const handleStorageChange = (e: StorageEvent) => {
+        if (e.key === 'zypsomart-products' && e.newValue) {
+            setProducts(JSON.parse(e.newValue));
+        }
+        if (e.key === 'zypsomart-categories' && e.newValue) {
+            setCategories(JSON.parse(e.newValue));
         }
     };
 

@@ -1,12 +1,6 @@
-export type Category =
-  | 'Vegetables'
-  | 'Fruits'
-  | 'Dairy'
-  | 'Grains & Pulses'
-  | 'Snacks'
-  | 'Beverages';
+export type Category = string;
 
-export const categories: Category[] = [
+export const defaultCategories: Category[] = [
   'Vegetables',
   'Fruits',
   'Dairy',

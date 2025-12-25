@@ -1,4 +1,4 @@
-import type { Product, Category } from './types';
+import type { Product } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/placeholder/400/300';

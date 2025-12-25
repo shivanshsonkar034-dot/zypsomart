@@ -21,13 +21,13 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-import type { Product } from '@/lib/types';
-import { categories } from '@/lib/types';
-import { useEffect } from 'react';
+import type { Product, Category } from '@/lib/types';
+import { defaultCategories } from '@/lib/types';
+import { useEffect, useState } from 'react';
 
 const productSchema = z.object({
   name: z.string().min(3, 'Name must be at least 3 characters'),
-  category: z.enum(categories),
+  category: z.string().min(1, 'Category is required'),
   price: z.coerce.number().min(0, 'Price cannot be negative'),
   discount: z.coerce.number().min(0).max(100, 'Discount must be between 0 and 100'),
   stock: z.coerce.number().int().min(0, 'Stock cannot be negative'),
@@ -44,6 +44,19 @@ interface ProductFormProps {
 }
 
 export function ProductForm({ product, onSave, onCancel }: ProductFormProps) {
+  const [categories, setCategories] = useState<Category[]>(defaultCategories);
+
+  useEffect(() => {
+    try {
+      const storedCategories = localStorage.getItem('zypsomart-categories');
+      if (storedCategories) {
+        setCategories(JSON.parse(storedCategories));
+      }
+    } catch (error) {
+      console.error("Failed to load categories from localStorage", error);
+    }
+  }, []);
+
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
     defaultValues: product
@@ -55,7 +68,7 @@ export function ProductForm({ product, onSave, onCancel }: ProductFormProps) {
           stock: 10,
           imageUrl: '',
           isAvailable: true,
-          category: 'Vegetables',
+          category: categories[0] || '',
         },
   });
   
@@ -69,9 +82,9 @@ export function ProductForm({ product, onSave, onCancel }: ProductFormProps) {
           stock: 10,
           imageUrl: '',
           isAvailable: true,
-          category: 'Vegetables',
+          category: categories[0] || '',
         });
-  }, [product, form]);
+  }, [product, form, categories]);
 
   const onSubmit = (values: ProductFormValues) => {
     const id = product ? product.id : values.name.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-') + '-' + Date.now();
@@ -98,7 +111,7 @@ export function ProductForm({ product, onSave, onCancel }: ProductFormProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Category</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                   <FormControl>
                     <SelectTrigger><SelectValue placeholder="Select a category" /></SelectTrigger>
                   </FormControl>

@@ -3,10 +3,11 @@
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LogOut, Package, ListOrdered, Settings } from 'lucide-react';
+import { LogOut, Package, ListOrdered, Settings, AppWindow } from 'lucide-react';
 import ProductsTab from './ProductsTab';
 import OrdersTab from './OrdersTab';
 import SettingsTab from './SettingsTab';
+import CategoriesTab from './CategoriesTab';
 
 export default function AdminDashboardPage() {
   const { logout } = useAdminAuth();
@@ -24,7 +25,7 @@ export default function AdminDashboardPage() {
       </header>
       <main className="container mx-auto p-4 sm:p-6 lg:p-8">
         <Tabs defaultValue="products">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="products">
               <Package className="mr-2 h-4 w-4" />
               Products
@@ -32,6 +33,10 @@ export default function AdminDashboardPage() {
             <TabsTrigger value="orders">
               <ListOrdered className="mr-2 h-4 w-4" />
               Orders
+            </TabsTrigger>
+             <TabsTrigger value="categories">
+              <AppWindow className="mr-2 h-4 w-4" />
+              Categories
             </TabsTrigger>
             <TabsTrigger value="settings">
               <Settings className="mr-2 h-4 w-4" />
@@ -43,6 +48,9 @@ export default function AdminDashboardPage() {
           </TabsContent>
           <TabsContent value="orders">
             <OrdersTab />
+          </TabsContent>
+           <TabsContent value="categories">
+            <CategoriesTab />
           </TabsContent>
           <TabsContent value="settings">
             <SettingsTab />
