@@ -223,23 +223,23 @@ export default function CheckoutPage() {
                     {cartDetails.map(({ product, quantity }) => product && (
                       <div key={product.id} className="flex justify-between">
                         <span>{product.name} x {quantity}</span>
-                        <span>Rs.{(product.price * (1 - product.discount / 100) * quantity).toFixed(2)}</span>
+                        <span>₹{(product.price * (1 - product.discount / 100) * quantity).toFixed(2)}</span>
                       </div>
                     ))}
                   </div>
                    <hr className="my-2"/>
                    <div className="flex justify-between text-sm">
                         <span>Subtotal</span>
-                        <span>Rs.{subTotal.toFixed(2)}</span>
+                        <span>₹{subTotal.toFixed(2)}</span>
                     </div>
                   <div className="flex justify-between text-sm">
                     <span>Delivery Charges</span>
-                    <span>Rs.{config.deliveryCharge.toFixed(2)}</span>
+                    <span>₹{config.deliveryCharge.toFixed(2)}</span>
                   </div>
                   <hr className="my-2"/>
                   <div className="flex justify-between font-bold text-lg">
                     <span>Total</span>
-                    <span>Rs.{totalAmount.toFixed(2)}</span>
+                    <span>₹{totalAmount.toFixed(2)}</span>
                   </div>
                   <Button type="submit" className="w-full mt-6" size="lg" disabled={form.formState.isSubmitting}>
                     {form.formState.isSubmitting ? 'Placing Order...' : 'Place Order'}

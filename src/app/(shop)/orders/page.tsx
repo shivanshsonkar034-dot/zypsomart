@@ -115,7 +115,7 @@ export default function OrdersPage() {
                                 <p className="font-semibold">Order #{order.id}</p>
                                 <p className="text-sm text-muted-foreground">{new Date(order.orderDate).toLocaleDateString()}</p>
                             </div>
-                            <p className="font-semibold hidden md:block">Rs.{order.totalAmount.toFixed(2)}</p>
+                            <p className="font-semibold hidden md:block">₹{order.totalAmount.toFixed(2)}</p>
                             <Badge variant={order.status === 'Delivered' ? 'default' : order.status === 'Cancelled' ? 'destructive' : 'secondary'}>
                             {order.status}
                             </Badge>
@@ -139,16 +139,16 @@ export default function OrdersPage() {
                                 <TableRow key={item.id}>
                                     <TableCell>{item.name}</TableCell>
                                     <TableCell>{item.quantity}</TableCell>
-                                    <TableCell className="text-right">Rs.{(item.price * (1-item.discount/100)).toFixed(2)}</TableCell>
+                                    <TableCell className="text-right">₹{(item.price * (1-item.discount/100)).toFixed(2)}</TableCell>
                                 </TableRow>
                                 ))}
                                 <TableRow>
                                     <TableCell colSpan={2} className="text-right font-medium">Delivery Charge</TableCell>
-                                    <TableCell className="text-right font-medium">Rs.{order.deliveryCharge.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-medium">₹{order.deliveryCharge.toFixed(2)}</TableCell>
                                 </TableRow>
                                 <TableRow>
                                     <TableCell colSpan={2} className="text-right font-bold text-base">Total</TableCell>
-                                    <TableCell className="text-right font-bold text-base">Rs.{order.totalAmount.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-bold text-base">₹{order.totalAmount.toFixed(2)}</TableCell>
                                 </TableRow>
                             </TableBody>
                             </Table>
