@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, User, Package, Store, Phone } from 'lucide-react';
+import { ShoppingCart, User, Package, Store, Phone, Shield } from 'lucide-react';
 import { Button } from './ui/button';
 import { useCart } from '@/context/CartContext';
 import { useState, useEffect } from 'react';
@@ -48,6 +48,11 @@ export function CustomerHeader() {
             <Button asChild variant="ghost" size="icon">
                 <Link href="/orders" aria-label="My Orders">
                     <Package className="h-6 w-6" />
+                </Link>
+            </Button>
+             <Button asChild variant="ghost" size="icon">
+                <Link href="/admin/login" aria-label="Admin Panel">
+                    <Shield className="h-6 w-6" />
                 </Link>
             </Button>
             <Button asChild variant="ghost" size="icon">
