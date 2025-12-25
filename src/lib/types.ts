@@ -38,6 +38,11 @@ export type Order = {
   customerAddress: string;
   items: (Product & { quantity: number })[];
   totalAmount: number;
+  deliveryCharge: number;
   orderDate: string;
   status: 'Pending' | 'Confirmed' | 'Delivered' | 'Cancelled';
 };
+
+export type AppConfig = {
+    deliveryCharge: number;
+}

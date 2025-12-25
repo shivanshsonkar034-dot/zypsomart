@@ -7,12 +7,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCart } from '@/context/CartContext';
-import type { Product, Order } from '@/lib/types';
+import type { Product, Order, AppConfig } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
+import { DEFAULT_CONFIG } from '@/lib/config';
 
 const checkoutSchema = z.object({
   customerName: z.string().min(2, 'Name must be at least 2 characters'),
@@ -23,6 +24,7 @@ const checkoutSchema = z.object({
 export default function CheckoutPage() {
   const { cartItems, clearCart } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
+  const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -32,8 +34,12 @@ export default function CheckoutPage() {
       if (storedProducts) {
         setProducts(JSON.parse(storedProducts));
       }
+      const storedConfig = localStorage.getItem('zypsomart-config');
+      if (storedConfig) {
+        setConfig(JSON.parse(storedConfig));
+      }
     } catch (error) {
-      console.error("Failed to load products from localStorage", error);
+      console.error("Failed to load data from localStorage", error);
     }
   }, []);
 
@@ -42,13 +48,15 @@ export default function CheckoutPage() {
     return { ...item, product };
   }).filter(item => item.product);
 
-  const totalAmount = cartDetails.reduce((total, item) => {
+  const subTotal = cartDetails.reduce((total, item) => {
     if (item.product) {
       const discountedPrice = item.product.price * (1 - item.product.discount / 100);
       return total + discountedPrice * item.quantity;
     }
     return total;
   }, 0);
+
+  const totalAmount = subTotal + config.deliveryCharge;
   
   const form = useForm<z.infer<typeof checkoutSchema>>({
     resolver: zodResolver(checkoutSchema),
@@ -71,6 +79,7 @@ export default function CheckoutPage() {
       ...values,
       items: cartDetails.map(({ product, quantity }) => ({ ...product!, quantity })),
       totalAmount,
+      deliveryCharge: config.deliveryCharge,
       orderDate: new Date().toISOString(),
       status: 'Pending',
     };
@@ -173,7 +182,16 @@ export default function CheckoutPage() {
                       </div>
                     ))}
                   </div>
-                  <hr className="my-4"/>
+                   <hr className="my-2"/>
+                   <div className="flex justify-between text-sm">
+                        <span>Subtotal</span>
+                        <span>₹{subTotal.toFixed(2)}</span>
+                    </div>
+                  <div className="flex justify-between text-sm">
+                    <span>Delivery Charges</span>
+                    <span>₹{config.deliveryCharge.toFixed(2)}</span>
+                  </div>
+                  <hr className="my-2"/>
                   <div className="flex justify-between font-bold text-lg">
                     <span>Total</span>
                     <span>₹{totalAmount.toFixed(2)}</span>

@@ -1,0 +1,98 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { useToast } from '@/hooks/use-toast';
+import { AppConfig } from '@/lib/types';
+import { DEFAULT_CONFIG } from '@/lib/config';
+
+const settingsSchema = z.object({
+  deliveryCharge: z.coerce.number().min(0, 'Delivery charge must be a positive number.'),
+});
+
+export default function SettingsTab() {
+  const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
+  const [isMounted, setIsMounted] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    setIsMounted(true);
+    try {
+      const storedConfig = localStorage.getItem('zypsomart-config');
+      if (storedConfig) {
+        setConfig(JSON.parse(storedConfig));
+      } else {
+        localStorage.setItem('zypsomart-config', JSON.stringify(DEFAULT_CONFIG));
+      }
+    } catch (error) {
+      console.error("Failed to load config from localStorage", error);
+    }
+  }, []);
+
+  const form = useForm<z.infer<typeof settingsSchema>>({
+    resolver: zodResolver(settingsSchema),
+    values: {
+        deliveryCharge: config.deliveryCharge
+    }
+  });
+
+  const onSubmit = (values: z.infer<typeof settingsSchema>) => {
+    try {
+      const newConfig = { ...config, ...values };
+      localStorage.setItem('zypsomart-config', JSON.stringify(newConfig));
+      setConfig(newConfig);
+      window.dispatchEvent(new StorageEvent('storage', {
+          key: 'zypsomart-config',
+          newValue: JSON.stringify(newConfig),
+      }));
+      toast({
+        title: 'Settings Saved',
+        description: 'Your new settings have been applied.',
+      });
+    } catch (error) {
+      console.error("Failed to save config", error);
+      toast({
+        title: 'Save Failed',
+        description: 'Could not save your settings. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+  
+  if(!isMounted) return <div>Loading settings...</div>;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Store Settings</CardTitle>
+        <CardDescription>Manage application-wide settings.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 max-w-md">
+            <FormField
+              control={form.control}
+              name="deliveryCharge"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Delivery Charge (₹)</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.01" placeholder="e.g., 40.00" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" disabled={form.formState.isSubmitting}>Save Settings</Button>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}

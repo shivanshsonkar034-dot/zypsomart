@@ -4,16 +4,18 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import type { Product } from '@/lib/types';
+import type { Product, AppConfig } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Minus, Plus, Trash2, ShoppingCart } from 'lucide-react';
+import { DEFAULT_CONFIG } from '@/lib/config';
 
 export default function CartPage() {
   const { cartItems, updateQuantity, removeFromCart, cartCount } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
+  const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -22,8 +24,12 @@ export default function CartPage() {
       if (storedProducts) {
         setProducts(JSON.parse(storedProducts));
       }
+       const storedConfig = localStorage.getItem('zypsomart-config');
+      if (storedConfig) {
+        setConfig(JSON.parse(storedConfig));
+      }
     } catch (error) {
-      console.error("Failed to load products from localStorage", error);
+      console.error("Failed to load from localStorage", error);
     } finally {
       setIsLoading(false);
     }
@@ -34,13 +40,15 @@ export default function CartPage() {
     return { ...item, product };
   }).filter(item => item.product);
 
-  const totalAmount = cartDetails.reduce((total, item) => {
+  const subtotal = cartDetails.reduce((total, item) => {
     if (item.product) {
       const discountedPrice = item.product.price * (1 - item.product.discount / 100);
       return total + discountedPrice * item.quantity;
     }
     return total;
   }, 0);
+
+  const totalAmount = subtotal + config.deliveryCharge;
 
   if (isLoading) {
     return <div className="text-center py-10">Loading cart...</div>;
@@ -107,11 +115,11 @@ export default function CartPage() {
             <CardContent className="space-y-4">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span>₹{totalAmount.toFixed(2)}</span>
+                <span>₹{subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span>Delivery Charges</span>
-                <span className="text-primary">FREE</span>
+                <span>₹{config.deliveryCharge.toFixed(2)}</span>
               </div>
               <Separator />
               <div className="flex justify-between font-bold text-lg">
