@@ -7,11 +7,12 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCart } from '@/context/CartContext';
-import type { Product, Order, AppConfig } from '@/lib/types';
+import type { Product, Order, AppConfig, CustomerProfile } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { DEFAULT_CONFIG } from '@/lib/config';
 
@@ -19,14 +20,26 @@ const checkoutSchema = z.object({
   customerName: z.string().min(2, 'Name must be at least 2 characters'),
   customerMobile: z.string().regex(/^\d{10}$/, 'Must be a valid 10-digit mobile number'),
   customerAddress: z.string().min(10, 'Address must be at least 10 characters'),
+  saveDetails: z.boolean().default(false),
 });
 
 export default function CheckoutPage() {
   const { cartItems, clearCart } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
   const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
+  const [customerProfile, setCustomerProfile] = useState<CustomerProfile | null>(null);
   const router = useRouter();
   const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof checkoutSchema>>({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      customerName: '',
+      customerMobile: '',
+      customerAddress: '',
+      saveDetails: false,
+    },
+  });
 
   useEffect(() => {
     try {
@@ -38,10 +51,21 @@ export default function CheckoutPage() {
       if (storedConfig) {
         setConfig(JSON.parse(storedConfig));
       }
+      const storedProfile = localStorage.getItem('zypsomart-customer-profile');
+      if (storedProfile) {
+        const profile: CustomerProfile = JSON.parse(storedProfile);
+        setCustomerProfile(profile);
+        form.reset({
+            customerName: profile.customerName,
+            customerMobile: profile.customerMobile,
+            customerAddress: profile.customerAddress,
+            saveDetails: true,
+        });
+      }
     } catch (error) {
       console.error("Failed to load data from localStorage", error);
     }
-  }, []);
+  }, [form]);
 
   const cartDetails = cartItems.map(item => {
     const product = products.find(p => p.id === item.productId);
@@ -58,15 +82,6 @@ export default function CheckoutPage() {
 
   const totalAmount = subTotal + config.deliveryCharge;
   
-  const form = useForm<z.infer<typeof checkoutSchema>>({
-    resolver: zodResolver(checkoutSchema),
-    defaultValues: {
-      customerName: '',
-      customerMobile: '',
-      customerAddress: '',
-    },
-  });
-
   const onSubmit = (values: z.infer<typeof checkoutSchema>) => {
     if (cartItems.length === 0) {
       toast({ title: "Your cart is empty", variant: "destructive" });
@@ -76,7 +91,9 @@ export default function CheckoutPage() {
 
     const newOrder: Order = {
       id: new Date().getTime().toString(),
-      ...values,
+      customerName: values.customerName,
+      customerMobile: values.customerMobile,
+      customerAddress: values.customerAddress,
       items: cartDetails.map(({ product, quantity }) => ({ ...product!, quantity })),
       totalAmount,
       deliveryCharge: config.deliveryCharge,
@@ -85,11 +102,21 @@ export default function CheckoutPage() {
     };
     
     try {
+      if(values.saveDetails) {
+        const profile: CustomerProfile = {
+            customerName: values.customerName,
+            customerMobile: values.customerMobile,
+            customerAddress: values.customerAddress,
+        }
+        localStorage.setItem('zypsomart-customer-profile', JSON.stringify(profile));
+      } else {
+        localStorage.removeItem('zypsomart-customer-profile');
+      }
+
       const existingOrders: Order[] = JSON.parse(localStorage.getItem('zypsomart-orders') || '[]');
       const updatedOrders = [...existingOrders, newOrder];
       localStorage.setItem('zypsomart-orders', JSON.stringify(updatedOrders));
       
-      // Manually dispatch storage event for same-tab listening
       window.dispatchEvent(new StorageEvent('storage', {
           key: 'zypsomart-orders',
           newValue: JSON.stringify(updatedOrders),
@@ -162,6 +189,24 @@ export default function CheckoutPage() {
                         <Input placeholder="123, Green Valley, Meadowshire" {...field} />
                       </FormControl>
                       <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="saveDetails"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm mt-6">
+                      <div className="space-y-0.5">
+                        <FormLabel>Save my details</FormLabel>
+                        <p className="text-sm text-muted-foreground">For a faster checkout next time.</p>
+                      </div>
+                      <FormControl>
+                        <Switch
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
                     </FormItem>
                   )}
                 />
