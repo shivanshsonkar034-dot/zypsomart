@@ -71,7 +71,7 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen bg-background">
       <div className="relative">
           <div 
-            className="absolute inset-0 bg-cover bg-center opacity-10" 
+            className="absolute inset-0 bg-cover bg-center opacity-20 blur-sm" 
             style={{backgroundImage: "url('https://images.unsplash.com/photo-1542838132-92c53300491e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncm9jZXJ5fGVufDB8fHx8MTc2NjU4MjY4MXww&ixlib=rb-4.1.0&q=80&w=1080')"}}
           ></div>
           <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background to-background"></div>
