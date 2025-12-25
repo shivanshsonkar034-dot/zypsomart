@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, Search, UserCog, Package, User } from 'lucide-react';
+import { ShoppingCart, Search, UserCog, Package, User, Phone } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { useCart } from '@/context/CartContext';
+import { useState, useEffect } from 'react';
+import { AppConfig } from '@/lib/types';
+import { DEFAULT_CONFIG } from '@/lib/config';
 
 type CustomerHeaderProps = {
   searchTerm: string;
@@ -13,6 +16,18 @@ type CustomerHeaderProps = {
 
 export function CustomerHeader({ searchTerm, setSearchTerm }: CustomerHeaderProps) {
   const { cartCount } = useCart();
+  const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
+
+  useEffect(() => {
+    try {
+      const storedConfig = localStorage.getItem('zypsomart-config');
+      if (storedConfig) {
+        setConfig(JSON.parse(storedConfig));
+      }
+    } catch (error) {
+      console.error("Failed to load config from localStorage", error);
+    }
+  }, []);
 
   return (
     <header className="bg-card shadow-md sticky top-0 z-40">
@@ -38,6 +53,11 @@ export function CustomerHeader({ searchTerm, setSearchTerm }: CustomerHeaderProp
           </div>
 
           <div className="flex items-center gap-2">
+            <Button asChild variant="ghost" size="icon">
+                <Link href={`tel:${config.adminPhoneNumber}`} aria-label="Contact Support">
+                    <Phone className="h-6 w-6" />
+                </Link>
+            </Button>
             <Button asChild variant="ghost" size="icon">
                 <Link href="/profile" aria-label="My Profile">
                     <User className="h-6 w-6" />

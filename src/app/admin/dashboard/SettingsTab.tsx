@@ -14,6 +14,7 @@ import { DEFAULT_CONFIG } from '@/lib/config';
 
 const settingsSchema = z.object({
   deliveryCharge: z.coerce.number().min(0, 'Delivery charge must be a positive number.'),
+  adminPhoneNumber: z.string().regex(/^\d{10}$/, 'Must be a valid 10-digit mobile number'),
 });
 
 export default function SettingsTab() {
@@ -38,7 +39,8 @@ export default function SettingsTab() {
   const form = useForm<z.infer<typeof settingsSchema>>({
     resolver: zodResolver(settingsSchema),
     values: {
-        deliveryCharge: config.deliveryCharge
+        deliveryCharge: config.deliveryCharge,
+        adminPhoneNumber: config.adminPhoneNumber,
     }
   });
 
@@ -84,6 +86,19 @@ export default function SettingsTab() {
                   <FormLabel>Delivery Charge (₹)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.01" placeholder="e.g., 40.00" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="adminPhoneNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Admin Phone Number</FormLabel>
+                  <FormControl>
+                    <Input type="tel" placeholder="e.g., 9876543210" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

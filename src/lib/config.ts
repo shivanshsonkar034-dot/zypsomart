@@ -6,5 +6,6 @@ import type { AppConfig } from "./types";
 export const ADMIN_SECRET_CODE = 'RAJEEV@GROCERY#2025';
 
 export const DEFAULT_CONFIG: AppConfig = {
-    deliveryCharge: 40.00
+    deliveryCharge: 40.00,
+    adminPhoneNumber: "9999999999",
 }
