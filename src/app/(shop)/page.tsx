@@ -69,18 +69,29 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <CustomerHeader />
+      <div className="relative">
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-10" 
+            style={{backgroundImage: "url('https://images.unsplash.com/photo-1542838132-92c53300491e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncm9jZXJ5fGVufDB8fHx8MTc2NjU4MjY4MXww&ixlib=rb-4.1.0&q=80&w=1080')"}}
+          ></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background to-background"></div>
+          <div className="relative z-10">
+            <CustomerHeader />
+            <main className="container mx-auto px-4 sm:px-6 lg:px-8">
+              <section className="text-left my-8 md:my-12">
+                  <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+                      Fresh Grocery,
+                      <br/>
+                      <span className="text-primary">Delivered to You</span>
+                  </h1>
+                  <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
+                      Experience the freshest produce and daily essentials delivered right to your doorstep. Quality guaranteed.
+                  </p>
+              </section>
+            </main>
+          </div>
+      </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
-        <section className="text-left my-8 md:my-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-                Fresh Grocery,
-                <br/>
-                <span className="text-primary">Delivered to You</span>
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-                Experience the freshest produce and daily essentials delivered right to your doorstep. Quality guaranteed.
-            </p>
-        </section>
 
         <div className="my-8">
           <div className="relative">
