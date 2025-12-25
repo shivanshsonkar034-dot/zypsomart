@@ -19,14 +19,28 @@ export function CustomerHeader({ searchTerm, setSearchTerm }: CustomerHeaderProp
   const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
 
   useEffect(() => {
-    try {
-      const storedConfig = localStorage.getItem('zypsomart-config');
-      if (storedConfig) {
-        setConfig(JSON.parse(storedConfig));
+    const loadConfig = () => {
+      try {
+        const storedConfig = localStorage.getItem('zypsomart-config');
+        if (storedConfig) {
+          setConfig(JSON.parse(storedConfig));
+        } else {
+          setConfig(DEFAULT_CONFIG);
+        }
+      } catch (error) {
+        console.error("Failed to load config from localStorage", error);
+        setConfig(DEFAULT_CONFIG);
       }
-    } catch (error) {
-      console.error("Failed to load config from localStorage", error);
     }
+    
+    loadConfig();
+
+    window.addEventListener('storage', loadConfig);
+
+    return () => {
+      window.removeEventListener('storage', loadConfig);
+    }
+
   }, []);
 
   return (
