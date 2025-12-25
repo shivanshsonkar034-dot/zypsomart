@@ -23,6 +23,15 @@ export default function SettingsTab() {
   const [isMounted, setIsMounted] = useState(false);
   const { toast } = useToast();
 
+  const form = useForm<z.infer<typeof settingsSchema>>({
+    resolver: zodResolver(settingsSchema),
+    defaultValues: {
+        deliveryCharge: DEFAULT_CONFIG.deliveryCharge,
+        adminPhoneNumber: DEFAULT_CONFIG.adminPhoneNumber,
+        adminSecretCode: DEFAULT_CONFIG.adminSecretCode,
+    }
+  });
+  
   useEffect(() => {
     setIsMounted(true);
     try {
@@ -39,16 +48,7 @@ export default function SettingsTab() {
     } catch (error) {
       console.error("Failed to load config from localStorage", error);
     }
-  }, []);
-
-  const form = useForm<z.infer<typeof settingsSchema>>({
-    resolver: zodResolver(settingsSchema),
-    values: {
-        deliveryCharge: config.deliveryCharge,
-        adminPhoneNumber: config.adminPhoneNumber,
-        adminSecretCode: config.adminSecretCode,
-    }
-  });
+  }, [form]);
 
   const onSubmit = (values: z.infer<typeof settingsSchema>) => {
     try {
