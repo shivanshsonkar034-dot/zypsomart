@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, Search } from 'lucide-react';
+import { ShoppingCart, Search, UserCog } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { useCart } from '@/context/CartContext';
@@ -37,7 +37,12 @@ export function CustomerHeader({ searchTerm, setSearchTerm }: CustomerHeaderProp
             </div>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex items-center gap-2">
+            <Button asChild variant="ghost" size="icon">
+              <Link href="/admin/login" aria-label="Admin Login">
+                 <UserCog className="h-6 w-6" />
+              </Link>
+            </Button>
             <Button asChild variant="ghost" size="icon">
               <Link href="/cart" aria-label={`Shopping cart with ${cartCount} items`}>
                 <div className="relative">
