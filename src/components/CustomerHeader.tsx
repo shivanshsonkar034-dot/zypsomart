@@ -6,7 +6,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { useCart } from '@/context/CartContext';
 import { useState, useEffect } from 'react';
-import { AppConfig } from '@/lib/types';
+import type { AppConfig } from '@/lib/types';
 import { DEFAULT_CONFIG } from '@/lib/config';
 
 type CustomerHeaderProps = {
@@ -17,8 +17,10 @@ type CustomerHeaderProps = {
 export function CustomerHeader({ searchTerm, setSearchTerm }: CustomerHeaderProps) {
   const { cartCount } = useCart();
   const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const loadConfig = () => {
       try {
         const storedConfig = localStorage.getItem('zypsomart-config');
@@ -67,11 +69,13 @@ export function CustomerHeader({ searchTerm, setSearchTerm }: CustomerHeaderProp
           </div>
 
           <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="icon">
-                <Link href={`tel:${config.adminPhoneNumber}`} aria-label="Contact Support">
-                    <Phone className="h-6 w-6" />
-                </Link>
-            </Button>
+            {isMounted && (
+              <Button asChild variant="ghost" size="icon">
+                  <Link href={`tel:${config.adminPhoneNumber}`} aria-label="Contact Support">
+                      <Phone className="h-6 w-6" />
+                  </Link>
+              </Button>
+            )}
             <Button asChild variant="ghost" size="icon">
                 <Link href="/profile" aria-label="My Profile">
                     <User className="h-6 w-6" />
