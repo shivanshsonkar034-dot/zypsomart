@@ -89,7 +89,7 @@ export default function SettingsTab() {
               name="deliveryCharge"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Delivery Charge (₹)</FormLabel>
+                  <FormLabel>Delivery Charge (Rs.)</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.01" placeholder="e.g., 40.00" {...field} />
                   </FormControl>
