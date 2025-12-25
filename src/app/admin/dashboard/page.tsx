@@ -1,0 +1,46 @@
+'use client';
+
+import { useAdminAuth } from '@/context/AdminAuthContext';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { LogOut, Package, ListOrdered } from 'lucide-react';
+import ProductsTab from './ProductsTab';
+import OrdersTab from './OrdersTab';
+
+export default function AdminDashboardPage() {
+  const { logout } = useAdminAuth();
+
+  return (
+    <div className="min-h-screen bg-muted/40">
+      <header className="bg-card shadow-sm sticky top-0 z-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+          <h1 className="text-xl font-bold text-primary font-headline">Admin Dashboard</h1>
+          <Button variant="ghost" size="sm" onClick={logout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            Logout
+          </Button>
+        </div>
+      </header>
+      <main className="container mx-auto p-4 sm:p-6 lg:p-8">
+        <Tabs defaultValue="products">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="products">
+              <Package className="mr-2 h-4 w-4" />
+              Products
+            </TabsTrigger>
+            <TabsTrigger value="orders">
+              <ListOrdered className="mr-2 h-4 w-4" />
+              Orders
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="products">
+            <ProductsTab />
+          </TabsContent>
+          <TabsContent value="orders">
+            <OrdersTab />
+          </TabsContent>
+        </Tabs>
+      </main>
+    </div>
+  );
+}

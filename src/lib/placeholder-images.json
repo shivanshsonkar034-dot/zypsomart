@@ -1,3 +1,232 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "potato",
+      "description": "Fresh potatoes",
+      "imageUrl": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3RhdG98ZW58MHx8fHwxNzY2NTc3MzIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "potato"
+    },
+    {
+      "id": "onion",
+      "description": "Fresh onions",
+      "imageUrl": "https://images.unsplash.com/photo-1587049276124-b933e057e698?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxvbmlvbnxlbnwwfHx8fDE3NjY1NzczMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "onion"
+    },
+    {
+      "id": "tomato",
+      "description": "Fresh tomatoes",
+      "imageUrl": "https://images.unsplash.com/photo-1592841200221-a6898f307baa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0b21hdG98ZW58MHx8fHwxNzY2NTc3MzIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tomato"
+    },
+    {
+      "id": "carrot",
+      "description": "Fresh carrots",
+      "imageUrl": "https://images.unsplash.com/photo-1633380110125-f6e685676160?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXJyb3R8ZW58MHx8fHwxNzY2NTk2NjIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "carrot"
+    },
+    {
+      "id": "cabbage",
+      "description": "Fresh cabbage",
+      "imageUrl": "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWJiYWdlfGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cabbage"
+    },
+    {
+      "id": "cauliflower",
+      "description": "Fresh cauliflower",
+      "imageUrl": "https://images.unsplash.com/photo-1641105617142-6cbcec1e63d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2F1bGlmbG93ZXJ8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cauliflower"
+    },
+    {
+      "id": "spinach",
+      "description": "Fresh spinach",
+      "imageUrl": "https://images.unsplash.com/photo-1616169775818-9f7115b8821e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcGluYWNofGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spinach"
+    },
+    {
+      "id": "green-peas",
+      "description": "Fresh green peas",
+      "imageUrl": "https://images.unsplash.com/photo-1596564823703-d28706a620e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmVlbiUyMHBlYXN8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green peas"
+    },
+    {
+      "id": "apple",
+      "description": "Fresh apples",
+      "imageUrl": "https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcHBsZXxlbnwwfHx8fDE3NjY2NDYyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apple"
+    },
+    {
+      "id": "banana",
+      "description": "Fresh bananas",
+      "imageUrl": "https://images.unsplash.com/photo-1593280443077-ae46e0100ad1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYW5hbmF8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "banana"
+    },
+    {
+      "id": "orange",
+      "description": "Fresh oranges",
+      "imageUrl": "https://images.unsplash.com/photo-1592187270271-9a4b84faa228?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvcmFuZ2V8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "orange"
+    },
+    {
+      "id": "mango",
+      "description": "Fresh mangoes",
+      "imageUrl": "https://images.unsplash.com/photo-1669207334420-66d0e3450283?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW5nb3xlbnwwfHx8fDE3NjY2NDYyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mango"
+    },
+    {
+      "id": "grapes",
+      "description": "Fresh grapes",
+      "imageUrl": "https://images.unsplash.com/photo-1578829779691-99b60bd8c7be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncmFwZXN8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grapes"
+    },
+    {
+      "id": "papaya",
+      "description": "Fresh papaya",
+      "imageUrl": "https://images.unsplash.com/photo-1581242335635-ce8631489ac5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwYXBheWF8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "papaya"
+    },
+    {
+      "id": "pomegranate",
+      "description": "Fresh pomegranate",
+      "imageUrl": "https://images.unsplash.com/photo-1601767770428-265b2c67780c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb21lZ3JhbmF0ZXxlbnwwfHx8fDE3NjY2NDYyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pomegranate"
+    },
+    {
+      "id": "milk",
+      "description": "Fresh milk",
+      "imageUrl": "https://images.unsplash.com/photo-1685531309627-f0c9e8656ff9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtaWxrJTIwY2FydG9ufGVufDB8fHx8MTc2NjYwMTg5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "milk carton"
+    },
+    {
+      "id": "curd",
+      "description": "Fresh curd",
+      "imageUrl": "https://images.unsplash.com/photo-1552320764-9fc870798a3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx5b2d1cnR8ZW58MHx8fHwxNzY2NTk2NjIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yogurt"
+    },
+    {
+      "id": "butter",
+      "description": "Fresh butter",
+      "imageUrl": "https://images.unsplash.com/photo-1589985269102-ff38adf6f00d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxidXR0ZXJ8ZW58MHx8fHwxNzY2NTk2NjIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "butter"
+    },
+    {
+      "id": "paneer",
+      "description": "Fresh paneer",
+      "imageUrl": "https://images.unsplash.com/photo-1701579231378-3726490a407b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYW5lZXJ8ZW58MHx8fHwxNzY2NTk2NjIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "paneer"
+    },
+    {
+      "id": "cheese",
+      "description": "Cheese slice",
+      "imageUrl": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGVlc2V8ZW58MHx8fHwxNzY2NjEzNTA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheese"
+    },
+    {
+      "id": "ghee",
+      "description": "Pure ghee",
+      "imageUrl": "https://images.unsplash.com/photo-1573812461383-e5f8b759d12e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnaGVlfGVufDB8fHx8MTc2NjU5NzY4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ghee"
+    },
+    {
+      "id": "rice",
+      "description": "Basmati rice",
+      "imageUrl": "https://images.unsplash.com/photo-1645331465778-eb409d112198?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyaWNlJTIwYmFnfGVufDB8fHx8MTc2NjU3NTIzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice bag"
+    },
+    {
+      "id": "wheat-flour",
+      "description": "Wheat flour",
+      "imageUrl": "https://images.unsplash.com/photo-1760727466909-a73872aeecda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmbG91ciUyMGJhZ3xlbnwwfHx8fDE3NjY1NzYyMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "flour bag"
+    },
+    {
+      "id": "sugar",
+      "description": "Refined sugar",
+      "imageUrl": "https://images.unsplash.com/photo-1562245376-3f9dae9f0e73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3VnYXJ8ZW58MHx8fHwxNzY2NTk1NjczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sugar"
+    },
+    {
+      "id": "salt",
+      "description": "Iodized salt",
+      "imageUrl": "https://images.unsplash.com/photo-1630501439385-a55dada3f46b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzYWx0fGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salt"
+    },
+    {
+      "id": "toor-dal",
+      "description": "Toor dal",
+      "imageUrl": "https://images.unsplash.com/photo-1708436478029-732032c5b86d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsZW50aWxzfGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lentils"
+    },
+    {
+      "id": "chana-dal",
+      "description": "Chana dal",
+      "imageUrl": "https://images.unsplash.com/photo-1614373532201-c40b993f0013?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsZW50aWxzfGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lentils"
+    },
+    {
+      "id": "moong-dal",
+      "description": "Moong dal",
+      "imageUrl": "https://images.unsplash.com/photo-1708436478029-732032c5b86d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsZW50aWxzfGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lentils"
+    },
+    {
+      "id": "biscuits",
+      "description": "Cream biscuits",
+      "imageUrl": "https://images.unsplash.com/photo-1622405207562-735fa49ff7f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxiaXNjdWl0c3xlbnwwfHx8fDE3NjY2NDYyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "biscuits"
+    },
+    {
+      "id": "namkeen",
+      "description": "Spicy namkeen",
+      "imageUrl": "https://images.unsplash.com/photo-1543158181-1274e5362710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzbmFja3N8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "snacks"
+    },
+    {
+      "id": "chips",
+      "description": "Potato chips",
+      "imageUrl": "https://images.unsplash.com/photo-1598679253544-2c97992403ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hpcHN8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chips"
+    },
+    {
+      "id": "chocolate",
+      "description": "Dark chocolate",
+      "imageUrl": "https://images.unsplash.com/photo-1627647227768-705244233b56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaG9jb2xhdGV8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate"
+    },
+    {
+      "id": "instant-noodles",
+      "description": "Instant noodles",
+      "imageUrl": "https://images.unsplash.com/photo-1565976469782-7c92daebc42e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxub29kbGVzfGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "noodles"
+    },
+    {
+      "id": "tea",
+      "description": "Black tea",
+      "imageUrl": "https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0ZWF8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tea"
+    },
+    {
+      "id": "coffee",
+      "description": "Instant coffee",
+      "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb2ZmZWV8ZW58MHx8fHwxNzY2NjQ2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coffee"
+    },
+    {
+      "id": "soft-drink",
+      "description": "Cola drink",
+      "imageUrl": "https://images.unsplash.com/photo-1596793453600-adeef0163df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2RhJTIwY2FufGVufDB8fHx8MTc2NjY0NjI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soda can"
+    },
+    {
+      "id": "fruit-juice",
+      "description": "Mixed fruit juice",
+      "imageUrl": "https://images.unsplash.com/photo-1699723521107-bb297f2642ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxqdWljZSUyMGNhcnRvbnxlbnwwfHx8fDE3NjY2NDYyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "juice carton"
+    },
+    {
+      "id": "packaged-water",
+      "description": "Packaged water",
+      "imageUrl": "https://images.unsplash.com/photo-1625708458528-802ec79b1ed8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3YXRlciUyMGJvdHRsZXxlbnwwfHx8fDE3NjY1NzY2ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water bottle"
+    }
+  ]
 }
