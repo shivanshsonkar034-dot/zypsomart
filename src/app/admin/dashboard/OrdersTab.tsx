@@ -107,7 +107,7 @@ export default function OrdersTab() {
                         <p className="text-sm text-muted-foreground">{order.customerName}</p>
                     </div>
                      <p className="text-sm text-muted-foreground hidden md:block">{new Date(order.orderDate).toLocaleString()}</p>
-                    <p className="font-semibold">₹{order.totalAmount.toFixed(2)}</p>
+                    <p className="font-semibold">Rs.{order.totalAmount.toFixed(2)}</p>
                     <Badge variant={order.status === 'Delivered' ? 'default' : order.status === 'Cancelled' ? 'destructive' : 'secondary'}>
                       {order.status}
                     </Badge>
@@ -133,7 +133,7 @@ export default function OrdersTab() {
                           <TableRow key={item.id}>
                             <TableCell>{item.name}</TableCell>
                             <TableCell>{item.quantity}</TableCell>
-                            <TableCell className="text-right">₹{(item.price * (1-item.discount/100)).toFixed(2)}</TableCell>
+                            <TableCell className="text-right">Rs.{(item.price * (1-item.discount/100)).toFixed(2)}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>

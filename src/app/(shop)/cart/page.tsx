@@ -88,8 +88,8 @@ export default function CartPage() {
               <div className="flex-grow ml-4">
                 <h3 className="font-semibold">{product.name}</h3>
                 <p className="text-sm text-muted-foreground">
-                  ₹{(product.price * (1 - product.discount / 100)).toFixed(2)}
-                  {product.discount > 0 && <span className="line-through ml-2">₹{product.price.toFixed(2)}</span>}
+                  Rs.{(product.price * (1 - product.discount / 100)).toFixed(2)}
+                  {product.discount > 0 && <span className="line-through ml-2">Rs.{product.price.toFixed(2)}</span>}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -115,16 +115,16 @@ export default function CartPage() {
             <CardContent className="space-y-4">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span>₹{subtotal.toFixed(2)}</span>
+                <span>Rs.{subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span>Delivery Charges</span>
-                <span>₹{config.deliveryCharge.toFixed(2)}</span>
+                <span>Rs.{config.deliveryCharge.toFixed(2)}</span>
               </div>
               <Separator />
               <div className="flex justify-between font-bold text-lg">
                 <span>Total Amount</span>
-                <span>₹{totalAmount.toFixed(2)}</span>
+                <span>Rs.{totalAmount.toFixed(2)}</span>
               </div>
             </CardContent>
             <CardFooter>
