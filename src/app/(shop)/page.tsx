@@ -145,7 +145,7 @@ export default function HomePage() {
       </main>
       <footer className="bg-card text-card-foreground py-6 mt-12">
         <div className="container mx-auto text-center text-sm">
-          &copy; {new Date().getFullYear()} ZYPSO SmartMart. All rights reserved.
+          &copy; {new Date().getFullYear()} ZYPSO Mart. All rights reserved.
         </div>
       </footer>
     </div>

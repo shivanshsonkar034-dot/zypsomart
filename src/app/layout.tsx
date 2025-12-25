@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Providers } from '@/components/Providers';
 
 export const metadata: Metadata = {
-  title: 'ZYPSO SmartMart - Your Daily Groceries',
+  title: 'ZYPSO Mart - Your Daily Groceries',
   description: 'Fresh groceries delivered to your doorstep.',
 };
 

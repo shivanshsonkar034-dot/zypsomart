@@ -18,7 +18,7 @@ export default function AdminLoginPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-primary font-headline">ZYPSO SmartMart</h1>
+        <h1 className="text-4xl font-bold text-primary font-headline">ZYPSO Mart</h1>
         <p className="text-muted-foreground text-lg mt-2">Admin Panel</p>
       </div>
       

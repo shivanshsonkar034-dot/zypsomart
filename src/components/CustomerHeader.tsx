@@ -15,7 +15,7 @@ export function CustomerHeader() {
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-primary font-headline">
               <Store className="h-7 w-7" />
-              <span>ZYPSO SmartMart</span>
+              <span>ZYPSO Mart</span>
             </Link>
           </div>
 
